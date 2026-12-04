@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 
+// 最简版 全0
 #define THREAD_COARSENING 1 // 粗化开关
 #define SINGLE 0            // 粗化4 则0, 粗化8 则1
 #define EIGHTERROR 1        // 测试不符合合并的粗化8, 开启时必须开粗化且粗化8
@@ -109,7 +110,6 @@ __global__ void vectorAdd_err8(const float* A, const float* B, float* C, int N) 
         c4_1.x = a4_1.x + b4_1.x; c4_1.y = a4_1.y + b4_1.y; 
         c4_1.z = a4_1.z + b4_1.z; c4_1.w = a4_1.w + b4_1.w;
         
-        // 完美合并写出 32 字节
         *reinterpret_cast<float4*>(&C[idx]) = c4_0;
         *reinterpret_cast<float4*>(&C[idx + 4]) = c4_1;
     } else {
