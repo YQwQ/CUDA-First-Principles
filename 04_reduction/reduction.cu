@@ -5,10 +5,10 @@
 #include <vector>
 
 // 数据参数
-#define BLOCK_ROW 32    // 为了压缩倍率
+#define BLOCK_ROW 32    // 为了压缩倍率 (如果需要压缩的数据很少, 那么效果不会很好)
 #define BLOCK_COL 32    // 为了合并
 
-__global__ void col_reduce_2d_load_only(const float* __restrict__ g_data,
+__global__ void col_reduce_2d_c8_shfl(const float* __restrict__ g_data,
                                       float* __restrict__ g_out,
                                       int rows,
                                       int cols) {
