@@ -13,7 +13,7 @@
 #define BLOCK_ROW 8
 #define BLOCK_COL 32
 #define WARP_COUNT BLOCK_ROW*BLOCK_COL/32   // 线程块内 warp的个数
-#define WARP_ROW 32/BLOCK_COL
+#define WARP_ROW 32/BLOCK_COL   // 一个warp几行, 没用
 
 // 结构体：用于内层函数向外层函数传递单次运行的统计结果
 struct IterResult {
